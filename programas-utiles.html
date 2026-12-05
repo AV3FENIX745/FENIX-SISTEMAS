@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programas útiles | Fenix Servicios Integrales</title>
+<meta name="description" content="Accesos directos a la descarga oficial de programas útiles para tu PC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cabecera cabecera--chica">
+  <a class="logo" href="index.html"><img src="img/logo.png" alt="Fenix Servicios Integrales, volver al inicio" width="900" height="313"></a>
+  <nav class="menu menu--fijo" aria-label="Navegación">
+    <a class="menu__item" href="index.html">← Volver al inicio</a>
+    <a class="menu__item menu__item--destacado" href="index.html#presupuesto">Pedí tu presupuesto</a>
+  </nav>
+</header>
+
+<main class="contenedor utiles">
+  <h1 class="titulo aparecer">Programas útiles</h1>
+  <p class="utiles__intro aparecer">Accesos directos para descargar los programas que más usamos. Cada botón te lleva a la página oficial del programa.</p>
+
+  <div class="utiles__grilla">
+    <a class="programa aparecer" href="https://www.google.com/intl/es-419/chrome/" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#4f7fc4;--c2:#3f9a68">GC</span>
+      <span class="programa__nombre">Google Chrome</span>
+      <span class="programa__desc">Navegador web de Google.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://www.mozilla.org/es-AR/firefox/new/" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#d9853b;--c2:#8a4fb0">FF</span>
+      <span class="programa__nombre">Mozilla Firefox</span>
+      <span class="programa__desc">Navegador web libre y gratuito.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://www.opera.com/es" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#c84a4a;--c2:#8e2f3a">O</span>
+      <span class="programa__nombre">Opera</span>
+      <span class="programa__desc">Navegador con VPN y bloqueador de anuncios incluidos.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://get.adobe.com/es/reader/" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#c4473f;--c2:#7d2a2a">AR</span>
+      <span class="programa__nombre">Acrobat Reader</span>
+      <span class="programa__desc">Para abrir, leer e imprimir archivos PDF.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://download.pdfforge.org/download/pdfcreator/PDFCreator-stable" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#5a8fb5;--c2:#365a7a">PC</span>
+      <span class="programa__nombre">PDF Creator</span>
+      <span class="programa__desc">Convierte en PDF cualquier documento que puedas imprimir.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://www.winrar.es/descargas" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#8a6fb0;--c2:#4f3f78">WR</span>
+      <span class="programa__nombre">WinRAR</span>
+      <span class="programa__desc">Comprime y descomprime archivos RAR y ZIP.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://www.videolan.org/index.es.html" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#e08a3a;--c2:#b0602a">VLC</span>
+      <span class="programa__nombre">VLC Media Player</span>
+      <span class="programa__desc">Reproduce casi cualquier formato de video y música.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+    <a class="programa aparecer" href="https://anydesk.com/es/downloads/thank-you?dv=win_exe" target="_blank" rel="noopener">
+      <span class="programa__icono" style="--c1:#d9534f;--c2:#9a3530">AD</span>
+      <span class="programa__nombre">AnyDesk</span>
+      <span class="programa__desc">Acceso remoto: lo usamos para darte soporte a distancia.</span>
+      <span class="programa__boton">Descargar ↗</span>
+    </a>
+  </div>
+</main>
+
+<footer class="pie">
+  <img src="img/logo.png" alt="Fenix Servicios Integrales" width="160" height="56">
+  <p>© 2026 Fenix Servicios Integrales</p>
+</footer>
+
+<script>
+  // Las tarjetas aparecen suavemente, una detrás de otra
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      observador.unobserve(e.target);
+      setTimeout(() => { e.target.style.transitionDelay = ''; }, 1500); // para que el efecto del mouse sea inmediato
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.aparecer').forEach((el, i) => {
+    if (el.classList.contains('programa')) el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observador.observe(el);
+  });
+</script>
+</body>
+</html>
