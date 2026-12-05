@@ -3,132 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fenix Servicios | Software pensado para tu negocio</title>
-<meta name="description" content="Desarrollamos soluciones informáticas para comercios, clubes y empresas.">
+<title>Fenix Servicios Integrales</title>
+<meta name="description" content="Soporte técnico de PC, programas a medida para comercios y diseño gráfico publicitario.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-<header class="barra">
-  <div class="contenedor barra__fila">
-    <a class="marca" href="#inicio" aria-label="Fenix Servicios, inicio">
-      <img src="img/fenix.png" alt="" width="54" height="40">
-      <span class="marca__texto"><b>FENIX</b><small>SERVICIOS</small></span>
-    </a>
-    <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="menu" aria-label="Navegación principal">
-      <a href="#inicio" class="activo">Inicio</a>
-      <a href="#soluciones">Soluciones ▾</a>
-      <a href="#productos">Nuestros productos</a>
-      <a href="#quienes">Quiénes Somos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="boton boton--verde boton--chico" href="#contacto">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-      Consulta sin compromiso
-    </a>
-  </div>
+<header class="cabecera" id="inicio">
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="Fenix Servicios Integrales" width="900" height="313"></a>
+
+  <button class="menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+
+  <nav class="menu" id="menu" aria-label="Navegación principal">
+    <a class="menu__item" href="#inicio">Inicio</a>
+
+    <div class="desplegable">
+      <button class="menu__item" aria-expanded="false">Productos y servicios <span aria-hidden="true">▾</span></button>
+      <ul class="submenu">
+        <li><button data-ver="software">Software</button></li>
+        <li><button data-ver="juegos">Juegos</button></li>
+        <li><button data-ver="soporte">Soporte para PC</button></li>
+        <li><button data-ver="diseno">Diseño gráfico</button></li>
+      </ul>
+    </div>
+
+    <div class="desplegable">
+      <button class="menu__item" aria-expanded="false">Nuestros trabajos <span aria-hidden="true">▾</span></button>
+      <ul class="submenu">
+        <li><button data-ver="trabajos-juegos">Imágenes de juegos</button></li>
+        <li><button data-ver="trabajos-programas">Imágenes de programas</button></li>
+        <li><button data-ver="video">Video promocional</button></li>
+      </ul>
+    </div>
+
+    <a class="menu__item" href="#quienes">Quiénes somos</a>
+    <a class="menu__item menu__item--destacado" href="#presupuesto">Pedí tu presupuesto</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero" id="inicio">
-    <div class="contenedor hero__texto">
-      <h1>Software pensado<br>para <span class="verde">tu negocio</span></h1>
-      <p>Desarrollamos soluciones informáticas <br>para comercios, clubes y empresas.</p>
-      <a class="boton boton--verde" href="#soluciones">→ Conocé nuestras soluciones</a>
+  <section class="servicios contenedor" aria-labelledby="titulo-servicios">
+    <h2 id="titulo-servicios" class="titulo">Productos y servicios</h2>
+    <div class="grilla">
+      <button class="tarjeta" data-ver="software"><img src="img/programas.jpg" alt="" loading="lazy"><span>Software</span></button>
+      <button class="tarjeta" data-ver="juegos"><img src="img/juegos.jpg" alt="" loading="lazy"><span>Juegos</span></button>
+      <button class="tarjeta" data-ver="soporte"><img src="img/software.jpg" alt="" loading="lazy"><span>Soporte para PC</span></button>
+      <button class="tarjeta" data-ver="diseno"><img src="img/diseno.jpg" alt="" loading="lazy"><span>Diseño gráfico</span></button>
     </div>
   </section>
 
-  <section class="ventajas" aria-label="Ventajas">
-    <div class="contenedor ventajas__fila">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Fácil de usar</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 2-3 2.5-6 2.5"/></svg>Soporte permanente</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Desarrollo a medida</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 14.2c3.3-.8 7 .9 7 4.8"/></svg>Acompañamiento en todo el proceso</div>
+  <section class="quienes" id="quienes" aria-labelledby="titulo-quienes">
+    <div class="contenedor quienes__caja">
+      <h2 id="titulo-quienes" class="titulo">Quiénes somos</h2>
+      <p>Somos proveedores de servicios integrales informáticos para pymes y personas físicas. Nos ocupamos de dar soporte técnico de PC, como así también de la confección de programas a medida para pequeños y medianos comercios, permitiéndoles acceder a servicios y programas, y también de diseño gráfico publicitario.</p>
     </div>
   </section>
 
-  <section class="soluciones contenedor" id="soluciones">
-    <article class="tarjeta">
-      <img src="img/comercios.png" alt="Frente de un comercio con toldo rojo">
-      <div>
-        <h2>Comercios</h2>
-        <p>Controlá tus ventas, stock y clientes de forma simple.</p>
-        <a class="boton boton--negro" href="#contacto">Saber más →</a>
+  <section class="presupuesto contenedor" id="presupuesto" aria-labelledby="titulo-presupuesto">
+    <h2 id="titulo-presupuesto" class="titulo">Pedí tu presupuesto</h2>
+    <div class="presupuesto__fila">
+      <div class="formulario">
+        <p class="aviso">Formulario en diseño</p>
+        <label>Nombre<input type="text" disabled></label>
+        <label>Teléfono o email<input type="text" disabled></label>
+        <label>¿Qué necesitás?<textarea rows="4" disabled></textarea></label>
+        <button class="boton" disabled>Enviar</button>
       </div>
-    </article>
-    <article class="tarjeta">
-      <img src="img/clubes.png" alt="Pelota de fútbol frente a un arco">
-      <div>
-        <h2>Clubes</h2>
-        <p>Gestioná socios, cuotas y actividades.</p>
-        <a class="boton boton--negro" href="#contacto">Saber más →</a>
-      </div>
-    </article>
-    <article class="tarjeta">
-      <img src="img/empresas.png" alt="Edificio de oficinas">
-      <div>
-        <h2>Empresas</h2>
-        <p>Optimizá la administración de tu empresa.</p>
-        <a class="boton boton--negro" href="#contacto">Saber más →</a>
-      </div>
-    </article>
-  </section>
-
-  <section class="franja" id="quienes">
-    <div class="porque">
-      <div>
-        <h2>¿Por qué elegir <span class="verde">FENIX SERVICIOS</span>?</h2>
-        <ul>
-          <li>Soluciones adaptadas a tus necesidades</li>
-          <li>Fácil implementación y uso</li>
-          <li>Soporte técnico real y cercano</li>
-        </ul>
-      </div>
-      <p class="manuscrita">Tu idea,<br>nuestro desarrollo</p>
-    </div>
-    <div class="presupuesto" id="contacto">
-      <div class="presupuesto__caja">
-        <svg viewBox="0 0 24 24" class="sobre" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-        <div>
-          <h2>Solicitá tu presupuesto</h2>
-          <p>Completá el formulario y te contactamos a la brevedad.</p>
-          <a class="boton boton--verde" href="#contacto">Ir al formulario →</a>
-        </div>
+      <div class="contactos">
+        <p>O escribinos directamente:</p>
+        <a class="contacto contacto--whatsapp" href="https://wa.me/5491134224094" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="contacto contacto--email" href="mailto:gastongulyas@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Email
+        </a>
+        <a class="contacto contacto--instagram" href="https://www.instagram.com/gastongulyas/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg>
+          Instagram
+        </a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie__fila">
-    <a class="marca" href="#inicio" aria-label="Fenix Servicios, inicio">
-      <img src="img/fenix.png" alt="" width="54" height="40">
-      <span class="marca__texto"><b>FENIX</b><small>SERVICIOS</small></span>
-    </a>
-    <nav class="pie__menu" aria-label="Navegación del pie">
-      <a href="#inicio">Inicio</a><a href="#soluciones">Soluciones</a><a href="#quienes">Quiénes Somos</a><a href="#contacto">Contacto</a>
-    </nav>
-    <div class="redes">
-      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.6V3.4A22 22 0 0 0 14.3 3c-2.3 0-3.9 1.4-3.9 4v2.8H7.7V13h2.7v8h3.1Z"/></svg></a>
-      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a>
-      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
-      <span>Seguinos en nuestras redes</span>
-    </div>
-  </div>
+  <img src="img/logo.png" alt="Fenix Servicios Integrales" width="220" height="77">
+  <p>© 2026 Fenix Servicios Integrales</p>
 </footer>
 
+<dialog class="visor" aria-labelledby="visor-titulo">
+  <button class="visor__cerrar" aria-label="Cerrar">✕</button>
+  <h2 id="visor-titulo"></h2>
+  <div class="visor__imagen"></div>
+  <p class="visor__texto"></p>
+</dialog>
+
 <script>
-  const boton = document.querySelector('.menu-boton');
+  // Contenido de cada opción de los menús. "img: null" = todavía no hay imagen.
+  const contenidos = {
+    'software':           { titulo: 'Software',              img: 'img/programas.jpg',  texto: 'Programas a medida para pequeños y medianos comercios.' },
+    'juegos':             { titulo: 'Juegos',                img: 'img/juegos.jpg',    texto: 'Desarrollo de juegos para PC y celulares.' },
+    'soporte':            { titulo: 'Soporte para PC',       img: 'img/software.jpg',  texto: 'Soporte técnico de PC para pymes y personas físicas.' },
+    'diseno':             { titulo: 'Diseño gráfico',        img: 'img/diseno.jpg',    texto: 'Diseño gráfico publicitario.' },
+    'trabajos-juegos':    { titulo: 'Imágenes de juegos',    img: 'img/juegos.jpg',    texto: 'Algunos de los juegos que desarrollamos.' },
+    'trabajos-programas': { titulo: 'Imágenes de programas', img: 'img/programas.jpg', texto: 'Algunos de los programas que desarrollamos.' },
+    'video':              { titulo: 'Video promocional',     video: 'cFWeTykgMuQ',     texto: 'Conocé Fenix Servicios Integrales.' }
+  };
+
+  const visor = document.querySelector('.visor');
   const menu = document.querySelector('.menu');
-  boton.addEventListener('click', () => {
-    const abierto = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', abierto);
+  const botonMovil = document.querySelector('.menu-movil');
+
+  function cerrarDesplegables(excepto) {
+    document.querySelectorAll('.desplegable').forEach(d => {
+      if (d !== excepto) { d.classList.remove('abierto'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  function mostrar(clave) {
+    const c = contenidos[clave];
+    visor.querySelector('h2').textContent = c.titulo;
+    visor.querySelector('.visor__imagen').innerHTML = c.video
+      ? `<iframe class="visor__video" src="https://www.youtube-nocookie.com/embed/${c.video}?autoplay=1" title="${c.titulo}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : c.img
+        ? `<img src="${c.img}" alt="${c.titulo}">`
+        : '<div class="visor__vacio">Imagen pendiente</div>';
+    visor.querySelector('.visor__texto').textContent = c.texto;
+    cerrarDesplegables();
+    menu.classList.remove('abierto');
+    botonMovil.setAttribute('aria-expanded', 'false');
+    visor.showModal();
+  }
+
+  // Abrir y cerrar los menús desplegables
+  document.querySelectorAll('.desplegable > button').forEach(b => {
+    b.addEventListener('click', () => {
+      const d = b.parentElement;
+      const abierto = d.classList.toggle('abierto');
+      b.setAttribute('aria-expanded', abierto);
+      cerrarDesplegables(d);
+    });
   });
-  menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('abierto'); });
-</script>
+  document.addEventListener('click', e => { if (!e.target.closest('.desplegable')) cerrarDesplegables(); });
+
+  // Cada opción con data-ver abre su imagen
+  document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.ver)));
+
+  // Cerrar el visor con la X o tocando afuera de la imagen
+  visor.querySelector('.visor__cerrar').addEventListener('click', () => visor.close());
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  // Al cerrar, se vacía el visor para que el video deje de sonar
+  visor.addEventListener('close', () => { visor.querySelector('.visor__imagen').innerHTML = ''; });
+
+  // Menú en celulares
+  botonMovil.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('abierto');
+    botonMovil.setAttribute('aria-expanded', abierto);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));</script>
 </body>
 </html>
