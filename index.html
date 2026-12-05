@@ -21,7 +21,7 @@
     <a class="menu__item" href="#inicio">Inicio</a>
 
     <div class="desplegable">
-      <button class="menu__item" aria-expanded="false">Productos y servicios <span aria-hidden="true">▾</span></button>
+      <button class="menu__item" aria-expanded="false">Productos y servicios <span class="flecha" aria-hidden="true">▾</span></button>
       <ul class="submenu">
         <li><button data-ver="software">Software</button></li>
         <li><button data-ver="juegos">Juegos</button></li>
@@ -30,12 +30,12 @@
       </ul>
     </div>
 
-    <div class="desplegable">
-      <button class="menu__item" aria-expanded="false">Nuestros trabajos <span aria-hidden="true">▾</span></button>
+    <div class="desplegable desplegable--trabajos">
+      <button class="menu__item" aria-expanded="false">Nuestros trabajos <span class="flecha" aria-hidden="true">▾</span></button>
       <ul class="submenu">
-        <li><button data-ver="trabajos-juegos">Imágenes de juegos</button></li>
-        <li><button data-ver="trabajos-programas">Imágenes de programas</button></li>
-        <li><button data-ver="video">Video promocional</button></li>
+        <li><button data-ver="trabajos-juegos"><span class="icono" aria-hidden="true">🎮</span>Imágenes de juegos</button></li>
+        <li><button data-ver="trabajos-programas"><span class="icono" aria-hidden="true">💻</span>Imágenes de programas</button></li>
+        <li><button data-ver="video"><span class="icono" aria-hidden="true">▶</span>Video promocional</button></li>
       </ul>
     </div>
 
@@ -45,33 +45,58 @@
 </header>
 
 <main>
-  <section class="servicios contenedor" aria-labelledby="titulo-servicios">
+  <section class="servicios contenedor aparecer" aria-labelledby="titulo-servicios">
     <h2 id="titulo-servicios" class="titulo">Productos y servicios</h2>
     <div class="grilla">
-      <button class="tarjeta" data-ver="software"><img src="img/programas.jpg" alt="" loading="lazy"><span class="tarjeta__titulo">Software</span><span class="tarjeta__texto">Programas a medida para PC, útiles para contabilidad, stock, productos, bases de datos de clientes, control de entrada y salida y elaboración de presupuestos. También software para consorcios y administradores.</span></button>
-      <button class="tarjeta" data-ver="juegos"><img src="img/juegos.jpg" alt="" loading="lazy"><span class="tarjeta__titulo">Juegos</span><span class="tarjeta__texto">Juegos hechos a medida, de entretenimiento y también con fines educativos.</span></button>
-      <button class="tarjeta" data-ver="soporte"><img src="img/software.jpg" alt="" loading="lazy"><span class="tarjeta__titulo">Soporte para PC</span><span class="tarjeta__texto">Soporte para PC y programas: diagnóstico, revisión y configuración. Servicio remoto y presencial en la Ciudad Autónoma de Buenos Aires.</span></button>
-      <button class="tarjeta" data-ver="diseno"><img src="img/diseno.jpg" alt="" loading="lazy"><span class="tarjeta__titulo">Diseño gráfico</span><span class="tarjeta__texto">Diseño para redes, cartelería para tu negocio, tarjetas personales, panfletos, lonas, vinilos y microperforados.</span></button>
+      <button class="tarjeta aparecer" data-ver="software">
+        <span class="tarjeta__foto"><img src="img/programas.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__titulo">Software</span>
+        <span class="tarjeta__texto">Programas a medida para PC, útiles para contabilidad, stock, productos, bases de datos de clientes, control de entrada y salida y elaboración de presupuestos. También software para consorcios y administradores.</span>
+      </button>
+      <button class="tarjeta aparecer" data-ver="juegos">
+        <span class="tarjeta__foto"><img src="img/juegos.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__titulo">Juegos</span>
+        <span class="tarjeta__texto">Juegos hechos a medida, de entretenimiento y también con fines educativos.</span>
+      </button>
+      <button class="tarjeta aparecer" data-ver="soporte">
+        <span class="tarjeta__foto"><img src="img/software.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__titulo">Soporte para PC</span>
+        <span class="tarjeta__texto">Soporte para PC y programas: diagnóstico, revisión y configuración. Servicio remoto y presencial en la Ciudad Autónoma de Buenos Aires.</span>
+      </button>
+      <button class="tarjeta aparecer" data-ver="diseno">
+        <span class="tarjeta__foto"><img src="img/diseno.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__titulo">Diseño gráfico</span>
+        <span class="tarjeta__texto">Diseño para redes, cartelería para tu negocio, tarjetas personales, panfletos, lonas, vinilos y microperforados.</span>
+      </button>
     </div>
   </section>
 
-  <section class="quienes" id="quienes" aria-labelledby="titulo-quienes">
+  <section class="quienes aparecer" id="quienes" aria-labelledby="titulo-quienes">
     <div class="contenedor quienes__caja">
       <h2 id="titulo-quienes" class="titulo">Quiénes somos</h2>
       <p>Somos proveedores de servicios integrales informáticos para pymes y personas físicas. Nos ocupamos de dar soporte técnico de PC, como así también de la confección de programas a medida para pequeños y medianos comercios, permitiéndoles acceder a servicios y programas, y también de diseño gráfico publicitario.</p>
     </div>
   </section>
 
-  <section class="presupuesto contenedor" id="presupuesto" aria-labelledby="titulo-presupuesto">
+  <section class="presupuesto contenedor aparecer" id="presupuesto" aria-labelledby="titulo-presupuesto">
     <h2 id="titulo-presupuesto" class="titulo">Pedí tu presupuesto</h2>
     <div class="presupuesto__fila">
-      <div class="formulario">
-        <p class="aviso">Formulario en diseño</p>
-        <label>Nombre<input type="text" disabled></label>
-        <label>Teléfono o email<input type="text" disabled></label>
-        <label>¿Qué necesitás?<textarea rows="4" disabled></textarea></label>
-        <button class="boton" disabled>Enviar</button>
-      </div>
+      <form class="formulario" action="https://formsubmit.co/gastongulyas@gmail.com" method="POST">
+        <p class="formulario__intro">Completá tus datos y te respondemos a la brevedad.</p>
+        <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+        <div class="formulario__par">
+          <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Contanos qué necesitás"></textarea></label>
+        <!-- Datos para el servicio que envía el formulario por mail -->
+        <input type="hidden" name="_subject" value="Pedido de presupuesto desde la página web">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="boton" type="submit">Enviar</button>
+        <p class="formulario__estado" role="status" aria-live="polite"></p>
+      </form>
       <div class="contactos">
         <p>O escribinos directamente:</p>
         <a class="contacto contacto--whatsapp" href="https://wa.me/5491134224094" target="_blank" rel="noopener">
@@ -82,17 +107,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           Email
         </a>
-        <a class="contacto contacto--instagram" href="https://www.instagram.com/gastongulyas/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg>
-          Instagram
-        </a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="pie">
-  <img src="img/logo.png" alt="Fenix Servicios Integrales" width="220" height="77">
+  <img src="img/logo.png" alt="Fenix Servicios Integrales" width="160" height="56">
   <p>© 2026 Fenix Servicios Integrales</p>
 </footer>
 
@@ -104,18 +125,19 @@
 </dialog>
 
 <script>
-  // Contenido de cada opción de los menús. "img: null" = todavía no hay imagen.
+  // Contenido de cada opción de los menús. "marca: true" = lleva marca de agua.
   const contenidos = {
-    'software':           { titulo: 'Software',              img: 'img/programas.jpg',  texto: 'Programas a medida para PC, útiles para contabilidad, stock, productos, bases de datos de clientes, control de entrada y salida y elaboración de presupuestos. También software para consorcios y administradores.' },
+    'software':           { titulo: 'Software',              img: 'img/programas.jpg', texto: 'Programas a medida para PC, útiles para contabilidad, stock, productos, bases de datos de clientes, control de entrada y salida y elaboración de presupuestos. También software para consorcios y administradores.' },
     'juegos':             { titulo: 'Juegos',                img: 'img/juegos.jpg',    texto: 'Juegos hechos a medida, de entretenimiento y también con fines educativos.' },
     'soporte':            { titulo: 'Soporte para PC',       img: 'img/software.jpg',  texto: 'Soporte para PC y programas: diagnóstico, revisión y configuración. Servicio remoto y presencial en la Ciudad Autónoma de Buenos Aires.' },
     'diseno':             { titulo: 'Diseño gráfico',        img: 'img/diseno.jpg',    texto: 'Diseño para redes, cartelería para tu negocio, tarjetas personales, panfletos, lonas, vinilos y microperforados.' },
-    'trabajos-juegos':    { titulo: 'Imágenes de juegos',    img: 'img/juegos.jpg',    texto: 'Algunos de los juegos que desarrollamos.' },
-    'trabajos-programas': { titulo: 'Imágenes de programas', img: 'img/programas.jpg', texto: 'Algunos de los programas que desarrollamos.' },
+    'trabajos-juegos':    { titulo: 'Imágenes de juegos',    img: 'img/juegos.jpg',    texto: 'Algunos de los juegos que desarrollamos.', marca: true },
+    'trabajos-programas': { titulo: 'Imágenes de programas', img: 'img/programas.jpg', texto: 'Algunos de los programas que desarrollamos.', marca: true },
     'video':              { titulo: 'Video promocional',     video: 'cFWeTykgMuQ',     texto: 'Conocé Fenix Servicios Integrales.' }
   };
 
   const visor = document.querySelector('.visor');
+  const zonaVisor = visor.querySelector('.visor__imagen');
   const menu = document.querySelector('.menu');
   const botonMovil = document.querySelector('.menu-movil');
 
@@ -128,11 +150,11 @@
   function mostrar(clave) {
     const c = contenidos[clave];
     visor.querySelector('h2').textContent = c.titulo;
-    visor.querySelector('.visor__imagen').innerHTML = c.video
-      ? `<iframe class="visor__video" src="https://www.youtube-nocookie.com/embed/${c.video}?autoplay=1" title="${c.titulo}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-      : c.img
-        ? `<img src="${c.img}" alt="${c.titulo}">`
-        : '<div class="visor__vacio">Imagen pendiente</div>';
+    if (c.video) {
+      zonaVisor.innerHTML = `<iframe class="visor__video" src="https://www.youtube-nocookie.com/embed/${c.video}?autoplay=1" title="${c.titulo}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    } else {
+      zonaVisor.innerHTML = `<div class="visor__marco${c.marca ? ' con-marca' : ''}"><img src="${c.img}" alt="${c.titulo}"></div>`;
+    }
     visor.querySelector('.visor__texto').textContent = c.texto;
     cerrarDesplegables();
     menu.classList.remove('abierto');
@@ -150,21 +172,58 @@
     });
   });
   document.addEventListener('click', e => { if (!e.target.closest('.desplegable')) cerrarDesplegables(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDesplegables(); });
 
   // Cada opción con data-ver abre su imagen
   document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.ver)));
 
-  // Cerrar el visor con la X o tocando afuera de la imagen
+  // Cerrar el visor con la X o tocando afuera; al cerrar se vacía para que el video deje de sonar
   visor.querySelector('.visor__cerrar').addEventListener('click', () => visor.close());
   visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
-  // Al cerrar, se vacía el visor para que el video deje de sonar
-  visor.addEventListener('close', () => { visor.querySelector('.visor__imagen').innerHTML = ''; });
+  visor.addEventListener('close', () => { zonaVisor.innerHTML = ''; });
 
   // Menú en celulares
   botonMovil.addEventListener('click', () => {
     const abierto = menu.classList.toggle('abierto');
     botonMovil.setAttribute('aria-expanded', abierto);
   });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));</script>
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));
+
+  // Las secciones aparecen suavemente al bajar
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.aparecer').forEach(el => observador.observe(el));
+
+  // Envío del formulario de presupuesto (lo manda por mail el servicio FormSubmit)
+  const formulario = document.querySelector('.formulario');
+  const estado = formulario.querySelector('.formulario__estado');
+  formulario.addEventListener('submit', async e => {
+    e.preventDefault();
+    const boton = formulario.querySelector('button[type="submit"]');
+    boton.disabled = true;
+    boton.textContent = 'Enviando…';
+    estado.className = 'formulario__estado';
+    estado.textContent = '';
+    try {
+      const respuesta = await fetch(formulario.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(formulario)
+      });
+      const datos = await respuesta.json().catch(() => ({}));
+      if (!respuesta.ok || String(datos.success) === 'false') throw new Error();
+      formulario.reset();
+      estado.classList.add('ok');
+      estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
+    } catch {
+      estado.classList.add('error');
+      estado.textContent = 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
+    } finally {
+      boton.disabled = false;
+      boton.textContent = 'Enviar';
+    }
+  });
+</script>
 </body>
 </html>
