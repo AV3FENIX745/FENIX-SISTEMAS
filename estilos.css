@@ -203,18 +203,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
   top: 1rem;
   right: 1rem;
   z-index: 50;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+  animation: entrarLogo 1s .4s var(--suave-curva) both;
+}
+/* Cartelito "Contáctanos!!" que acompaña al ícono */
+.whatsapp-fijo__texto {
+  padding: .45rem .95rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  background: rgba(36, 37, 41, .88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-weight: 600;
+  font-size: .95rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .4);
+  transition: background .3s, transform .4s var(--suave-curva);
+}
+.whatsapp-fijo img {
   width: 62px;
   height: 62px;
-  border-radius: 50%;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
-  animation: entrarLogo 1s .4s var(--suave-curva) both, latido 3s 2s ease-in-out infinite;
+  animation: latido 3s 2s ease-in-out infinite;
   transition: transform .4s var(--suave-curva);
 }
-.whatsapp-fijo img { width: 100%; height: 100%; }
-.whatsapp-fijo:hover { transform: scale(1.12); }
+.whatsapp-fijo:hover img { transform: scale(1.12); }
+.whatsapp-fijo:hover .whatsapp-fijo__texto { background: #4f7a62; transform: translateX(-3px); }
 @keyframes latido { 0%, 80%, 100% { scale: 1; } 88% { scale: 1.08; } }
-@media (max-width: 700px) { .whatsapp-fijo { width: 52px; height: 52px; top: .7rem; right: .7rem; } }
+@media (max-width: 700px) {
+  .whatsapp-fijo { top: .7rem; right: .7rem; gap: .4rem; }
+  .whatsapp-fijo img { width: 50px; height: 50px; }
+  .whatsapp-fijo__texto { padding: .35rem .7rem; font-size: .82rem; }
+  /* En celulares el logo baja un poco para que el WhatsApp no lo tape */
+  .cabecera { padding-top: 4.2rem; }
+}
 
 /* ---------- Tarjetas de servicios ---------- */
 .servicios { padding: 3rem 0 2.5rem; }
