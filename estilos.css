@@ -317,6 +317,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .formulario__estado { margin: 0; min-height: 1.4em; font-size: .92rem; }
 .formulario__estado.ok { color: #9fc4a8; }
 .formulario__estado.error { color: #d9a09a; }
+.formulario[hidden], .formulario__gracias[hidden] { display: none; }
+
+/* Mensaje grande de "enviado con éxito" (ocupa el lugar del formulario) */
+.formulario__gracias {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  padding: 2.4rem 1.8rem;
+  border: 1px solid rgba(159, 196, 168, .45);
+  border-radius: 16px;
+  background: var(--panel);
+  text-align: center;
+  animation: entrarTexto .6s var(--suave-curva);
+}
+.formulario__gracias-icono {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background: #4f7a62;
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  animation: abrirVisor .7s var(--suave-curva);
+}
+.formulario__gracias h3 { margin: .4rem 0 0; font-size: 1.45rem; color: #9fc4a8; }
+.formulario__gracias p { margin: 0 0 .6rem; color: var(--texto); font-size: 1.05rem; }
+.formulario__gracias .boton { justify-self: center; }
 
 .contactos { display: flex; flex-direction: column; gap: .8rem; }
 .contactos p { margin: 0 0 .2rem; color: var(--suave); }

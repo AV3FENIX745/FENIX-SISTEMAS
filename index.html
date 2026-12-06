@@ -103,6 +103,12 @@
         <button class="boton" type="submit">Enviar</button>
         <p class="formulario__estado" role="status" aria-live="polite"></p>
       </form>
+      <div class="formulario__gracias" role="status" aria-live="polite" hidden>
+        <span class="formulario__gracias-icono" aria-hidden="true">✓</span>
+        <h3>¡Consulta enviada con éxito!</h3>
+        <p>Gracias por escribirnos. Te vamos a responder a la brevedad.</p>
+        <button class="boton" type="button">Enviar otra consulta</button>
+      </div>
       <div class="contactos">
         <p>O escribinos directamente:</p>
         <a class="contacto contacto--whatsapp" href="https://wa.me/5491134224094" target="_blank" rel="noopener">
@@ -322,31 +328,61 @@
   // Envío del formulario de presupuesto (lo manda por mail el servicio FormSubmit)
   const formulario = document.querySelector('.formulario');
   const estado = formulario.querySelector('.formulario__estado');
-  formulario.addEventListener('submit', async e => {
+  const gracias = document.querySelector('.formulario__gracias');
+  const boton = formulario.querySelector('button[type="submit"]');
+
+  function mostrarGracias() {
+    formulario.hidden = true;
+    gracias.hidden = false;
+  }
+  function mostrarError() {
+    gracias.hidden = true;
+    formulario.hidden = false;
+    estado.className = 'formulario__estado error';
+    estado.textContent = 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
+  }
+  function dejarListo() {
+    boton.disabled = false;
+    boton.textContent = 'Enviar';
+  }
+
+  formulario.addEventListener('submit', e => {
     e.preventDefault();
-    const boton = formulario.querySelector('button[type="submit"]');
     boton.disabled = true;
     boton.textContent = 'Enviando…';
     estado.className = 'formulario__estado';
     estado.textContent = '';
-    try {
-      const respuesta = await fetch(formulario.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(formulario)
-      });
-      const datos = await respuesta.json().catch(() => ({}));
-      if (!respuesta.ok || String(datos.success) === 'false') throw new Error();
-      formulario.reset();
-      estado.classList.add('ok');
-      estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
-    } catch {
-      estado.classList.add('error');
-      estado.textContent = 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
-    } finally {
-      boton.disabled = false;
-      boton.textContent = 'Enviar';
-    }
+    const datos = new FormData(formulario);
+    let confirmado = false;
+
+    // El servicio de mail a veces tarda mucho en contestar aunque el mensaje ya salió:
+    // si en 3 segundos no hubo error, se muestra el mensaje de enviado con éxito.
+    const espera = setTimeout(() => { confirmado = true; formulario.reset(); dejarListo(); mostrarGracias(); }, 3000);
+
+    fetch(formulario.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: datos,
+      keepalive: true
+    })
+      .then(async r => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || String(d.success) === 'false') throw new Error();
+        clearTimeout(espera);
+        if (!confirmado) { formulario.reset(); dejarListo(); mostrarGracias(); }
+      })
+      .catch(() => { clearTimeout(espera); dejarListo(); mostrarError(); });
+  });
+
+  // "Enviar otra consulta" vuelve a mostrar el formulario vacío
+  gracias.querySelector('button').addEventListener('click', () => {
+    gracias.hidden = true;
+    formulario.hidden = false;
+  });
+  // Al volver a abrir la ventana se ve el formulario, no el mensaje anterior
+  document.getElementById('presupuesto').addEventListener('close', () => {
+    if (!gracias.hidden) { gracias.hidden = true; formulario.hidden = false; }
+    estado.textContent = '';
   });
 </script>
 </body>
