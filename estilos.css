@@ -256,8 +256,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .quienes p { margin: 0; font-size: 1.1rem; text-align: center; }
 
-/* ---------- Pedí tu presupuesto ---------- */
-.presupuesto { padding: 2.5rem 0 4rem; }
+/* ---------- Ventanas emergentes propias (presupuesto y software) ---------- */
+.ventana {
+  max-height: 92vh;
+  padding: 2rem;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  color: var(--texto);
+  overflow: auto;
+}
+.ventana[open] { animation: abrirVisor .7s var(--suave-curva); }
+.ventana[open]::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); animation: oscurecer .6s ease; }
+.ventana .titulo { margin-bottom: 1.2rem; }
+
+/* ---------- Pedí tu presupuesto (ventana) ---------- */
+.presupuesto { width: min(1000px, 94vw); background: #2e2f34; }
 .presupuesto__fila { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; align-items: start; }
 .formulario, .contactos {
   padding: 1.8rem;
@@ -334,6 +347,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .pie img { width: 160px; height: auto; filter: saturate(.55) brightness(.95); }
 .pie p { margin: 0; }
+.pie__direccion { color: var(--texto); text-align: center; }
+
+/* ---------- Panel "Software": vidrio transparente, fotos a los costados ---------- */
+.panel-software {
+  width: min(1100px, 95vw);
+  background: rgba(255, 255, 255, .10);
+  backdrop-filter: blur(16px) saturate(.9);
+  -webkit-backdrop-filter: blur(16px) saturate(.9);
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.panel-software[open]::backdrop { background: rgba(0, 0, 0, .35); backdrop-filter: blur(2px); }
+.panel-software__grilla { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 1.6rem; align-items: center; }
+.panel-software__fotos { display: grid; gap: .8rem; }
+.panel-software__fotos img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: saturate(.7);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  transition: transform .6s var(--suave-curva), filter .5s;
+}
+.panel-software__fotos img:hover { transform: scale(1.04); filter: saturate(1); }
+.panel-software__lista { margin: 0; padding: 0 0 0 1.4rem; display: grid; gap: 1.4rem; font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 500; }
+.panel-software__lista li::marker { color: var(--amarillo); font-size: 1.2em; }
+.panel-software[open] .panel-software__fotos img,
+.panel-software[open] .panel-software__lista li { animation: entrarTexto .8s var(--suave-curva) both; }
+.panel-software[open] .panel-software__lista li:nth-child(2) { animation-delay: .1s; }
+.panel-software[open] .panel-software__lista li:nth-child(3) { animation-delay: .2s; }
+.panel-software[open] .panel-software__lista li:nth-child(4) { animation-delay: .3s; }
+.panel-software[open] .panel-software__lista li:nth-child(5) { animation-delay: .4s; }
+.panel-software[open] .panel-software__lista li:nth-child(6) { animation-delay: .5s; }
+@media (max-width: 800px) {
+  .panel-software__grilla { grid-template-columns: 1fr 1fr; }
+  .panel-software__lista { grid-column: 1 / -1; order: -1; }
+}
 
 /* ---------- Visor de imágenes ---------- */
 .visor {

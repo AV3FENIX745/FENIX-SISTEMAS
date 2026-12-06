@@ -32,7 +32,7 @@
 
     <a class="menu__item" href="programas-utiles.html">Programas útiles</a>
     <a class="menu__item" href="#quienes">Quiénes somos</a>
-    <a class="menu__item menu__item--destacado" href="#presupuesto">Pedí tu presupuesto</a>
+    <button class="menu__item menu__item--destacado" data-abrir="presupuesto">Pedí tu presupuesto</button>
   </nav>
 </header>
 
@@ -69,19 +69,21 @@
       <p>Somos proveedores de servicios integrales informáticos para pymes y personas físicas. Nos ocupamos de dar soporte técnico de PC, como así también de la confección de programas a medida para pequeños y medianos comercios, permitiéndoles acceder a servicios y programas, y también de diseño gráfico publicitario.</p>
     </div>
 
-    <button class="video-mini" data-ver="video" aria-label="Ver el video promocional">
+    <button class="video-mini" data-ver="video" aria-label="Ver el video de PRO CHESS">
       <span class="video-mini__foto">
         <img src="https://i.ytimg.com/vi/cFWeTykgMuQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
         <span class="video-mini__play" aria-hidden="true">▶</span>
       </span>
       <span class="video-mini__texto">
-        <b>Video promocional</b>
+        <b>PRO CHESS</b>
         <span>Mirá el tráiler del juego</span>
       </span>
     </button>
   </section>
 
-  <section class="presupuesto contenedor aparecer" id="presupuesto" aria-labelledby="titulo-presupuesto">
+  <!-- "Pedí tu presupuesto": ventana que se abre solo con el botón del menú -->
+  <dialog class="ventana presupuesto" id="presupuesto" aria-labelledby="titulo-presupuesto">
+    <button class="visor__cerrar" aria-label="Cerrar">✕</button>
     <h2 id="titulo-presupuesto" class="titulo">Pedí tu presupuesto</h2>
     <div class="presupuesto__fila">
       <form class="formulario" action="https://formsubmit.co/gastongulyas@gmail.com" method="POST">
@@ -112,11 +114,38 @@
         </a>
       </div>
     </div>
-  </section>
+  </dialog>
+
+  <!-- "Software": panel transparente con fotos a los costados y la lista en el medio -->
+  <dialog class="ventana panel-software" id="panel-software" aria-labelledby="titulo-software">
+    <button class="visor__cerrar" aria-label="Cerrar">✕</button>
+    <h2 id="titulo-software" class="titulo">Software</h2>
+    <div class="panel-software__grilla">
+      <div class="panel-software__fotos">
+        <img src="img/software/inmobiliaria.webp" alt="Gestión inmobiliaria en una computadora portátil">
+        <img src="img/software/ficha-producto.jpg" alt="Ficha de producto de un programa de stock">
+        <img src="img/software/control-stock.jpg" alt="Pantalla de modificación de stock">
+      </div>
+      <ul class="panel-software__lista">
+        <li>Programas de Control de Stock.</li>
+        <li>Puntos de Venta.</li>
+        <li>Gestión Inmobiliaria.</li>
+        <li>Bases de Datos.</li>
+        <li>Administración y Logística.</li>
+        <li>Software para escuelas y/o Bibliotecas.</li>
+      </ul>
+      <div class="panel-software__fotos">
+        <img src="img/software/tablero.jpg" alt="Tablero con gráficos de inventario">
+        <img src="img/software/punto-venta.jpg" alt="Terminal de punto de venta">
+        <img src="img/software/cajera.jpg" alt="Cajera atendiendo en un punto de venta">
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <footer class="pie">
   <img src="img/logo.png" alt="Fenix Servicios Integrales" width="160" height="56">
+  <p class="pie__direccion">Dirección: Gaston Gulyas - Ciudad Autónoma de Buenos Aires - Argentina</p>
   <p>© 2026 Fenix Servicios Integrales</p>
 </footer>
 
@@ -136,7 +165,7 @@
     'diseno':             { titulo: 'Diseño gráfico',        img: 'img/diseno.jpg',    texto: 'Diseño para redes, cartelería para tu negocio, tarjetas personales, panfletos, lonas, vinilos y microperforados.' },
     'trabajos-juegos':    { titulo: 'Imágenes de juegos',    img: 'img/juegos.jpg',    texto: 'Algunos de los juegos que desarrollamos.', marca: true },
     'trabajos-programas': { titulo: 'Imágenes de programas', img: 'img/programas.jpg', texto: 'Algunos de los programas que desarrollamos.', marca: true },
-    'video':              { titulo: 'Video promocional',     video: 'cFWeTykgMuQ',     texto: 'Tráiler de uno de nuestros juegos.' }
+    'video':              { titulo: 'PRO CHESS',             video: 'cFWeTykgMuQ',     texto: 'Tráiler de uno de nuestros juegos.' }
   };
 
   const visor = document.querySelector('.visor');
@@ -179,8 +208,24 @@
   document.addEventListener('click', e => { if (!e.target.closest('.desplegable')) cerrarDesplegables(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDesplegables(); });
 
-  // Cada opción con data-ver abre su imagen
-  document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.ver)));
+  // Ventanas propias: "Software" (panel transparente) y "Pedí tu presupuesto" (formulario)
+  const ventanas = { software: document.getElementById('panel-software'), presupuesto: document.getElementById('presupuesto') };
+  function abrirVentana(nombre) {
+    cerrarDesplegables();
+    menu.classList.remove('abierto');
+    botonMovil.setAttribute('aria-expanded', 'false');
+    ventanas[nombre].showModal();
+  }
+  Object.values(ventanas).forEach(v => {
+    v.querySelector('.visor__cerrar').addEventListener('click', () => v.close());
+    v.addEventListener('click', e => { if (e.target === v) v.close(); });
+  });
+  document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => abrirVentana(b.dataset.abrir)));
+
+  // Cada opción con data-ver abre su imagen (Software abre su panel propio)
+  document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => {
+    if (ventanas[b.dataset.ver]) abrirVentana(b.dataset.ver); else mostrar(b.dataset.ver);
+  }));
 
   // Cerrar el visor con la X o tocando afuera; al cerrar se vacía para que el video deje de sonar
   visor.querySelector('.visor__cerrar').addEventListener('click', () => visor.close());
