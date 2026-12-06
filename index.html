@@ -41,12 +41,12 @@
     <h2 id="titulo-servicios" class="titulo">Productos y servicios</h2>
     <div class="grilla">
       <button class="tarjeta aparecer" data-ver="software">
-        <span class="tarjeta__foto"><img src="img/programas.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__foto tarjeta__foto--logo"><img src="img/logo-software.png" alt="" loading="lazy"></span>
         <span class="tarjeta__titulo">Software</span>
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
       <button class="tarjeta aparecer" data-ver="juegos">
-        <span class="tarjeta__foto"><img src="img/juegos.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__foto tarjeta__foto--logo"><img src="img/logo-juegos.png" alt="" loading="lazy"></span>
         <span class="tarjeta__titulo">Juegos</span>
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
@@ -141,6 +141,31 @@
       </div>
     </div>
   </dialog>
+
+  <!-- "Juegos": mismo panel transparente que Software -->
+  <dialog class="ventana panel-software" id="panel-juegos" aria-labelledby="titulo-juegos">
+    <button class="visor__cerrar" aria-label="Cerrar">✕</button>
+    <h2 id="titulo-juegos" class="titulo">Juegos</h2>
+    <div class="panel-software__grilla">
+      <div class="panel-software__fotos">
+        <img src="img/juegos/pro-chess.jpg" alt="Pantalla del juego PRO CHESS">
+        <img src="img/juegos/bar-fenix.jpg" alt="Bar Fénix: aprendé a hacer cócteles">
+        <img src="img/juegos/matematicas.jpg" alt="Juegos de matemáticas: suma, resta, multiplicación y división">
+      </div>
+      <ul class="panel-software__lista">
+        <li>Juegos de Aventura.</li>
+        <li>Juegos de ingenio.</li>
+        <li>Juegos de Rol.</li>
+        <li>Juegos de mesa como ajedrez o personalizables.</li>
+        <li>Juegos para escuelas de carácter inclusivo, educativo y/o recreativo.</li>
+      </ul>
+      <div class="panel-software__fotos">
+        <img src="img/juegos/aventura.webp" alt="Juego de aventura en la selva">
+        <img src="img/juegos/ciudad.jpg" alt="Juego educativo con personajes en una ciudad">
+        <img src="img/juegos/preguntas.jpg" alt="Chicos jugando un juego de preguntas en una computadora">
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <footer class="pie">
@@ -209,7 +234,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDesplegables(); });
 
   // Ventanas propias: "Software" (panel transparente) y "Pedí tu presupuesto" (formulario)
-  const ventanas = { software: document.getElementById('panel-software'), presupuesto: document.getElementById('presupuesto') };
+  const ventanas = { software: document.getElementById('panel-software'), juegos: document.getElementById('panel-juegos'), presupuesto: document.getElementById('presupuesto') };
   function abrirVentana(nombre) {
     cerrarDesplegables();
     menu.classList.remove('abierto');

@@ -232,6 +232,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 1.1s var(--suave-curva), filter .8s ease;
 }
 .tarjeta:hover .tarjeta__foto img { transform: scale(1.07); filter: saturate(.8) brightness(1.02); }
+/* Íconos con fondo transparente (Software y Juegos): sin difuminado, con un poco de aire */
+.tarjeta__foto--logo img { padding: .7rem; -webkit-mask-image: none; mask-image: none; filter: saturate(.75) drop-shadow(0 6px 12px rgba(0, 0, 0, .45)); }
+.tarjeta:hover .tarjeta__foto--logo img { filter: saturate(1) drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); }
 .tarjeta__titulo { padding: .9rem 1rem .2rem; font-weight: 600; font-size: 1.05rem; color: var(--amarillo); }
 .tarjeta__titulo { padding-bottom: 0; text-align: center; }
 .tarjeta__ver {
