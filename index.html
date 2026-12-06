@@ -51,7 +51,7 @@
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
       <button class="tarjeta aparecer" data-ver="soporte">
-        <span class="tarjeta__foto"><img src="img/software.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__foto tarjeta__foto--logo"><img src="img/logo-soporte.png" alt="" loading="lazy"></span>
         <span class="tarjeta__titulo">Soporte para PC</span>
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
@@ -64,11 +64,7 @@
   </section>
 
   <section class="quienes aparecer" id="quienes" aria-labelledby="titulo-quienes">
-    <div class="contenedor quienes__caja">
-      <h2 id="titulo-quienes" class="titulo">Quiénes somos</h2>
-      <p>Somos proveedores de servicios integrales informáticos para pymes y personas físicas. Nos ocupamos de dar soporte técnico de PC, como así también de la confección de programas a medida para pequeños y medianos comercios, permitiéndoles acceder a servicios y programas, y también de diseño gráfico publicitario.</p>
-    </div>
-
+    <!-- Tráiler de PRO CHESS, arriba de "Quiénes somos" -->
     <button class="video-mini" data-ver="video" aria-label="Ver el video de PRO CHESS">
       <span class="video-mini__foto">
         <img src="https://i.ytimg.com/vi/cFWeTykgMuQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
@@ -79,6 +75,11 @@
         <span>Mirá el tráiler del juego</span>
       </span>
     </button>
+
+    <div class="contenedor quienes__caja">
+      <h2 id="titulo-quienes" class="titulo">Quiénes somos</h2>
+      <p>Somos proveedores de servicios integrales informáticos para pymes y personas físicas. Nos ocupamos de dar soporte técnico de PC, como así también de la confección de programas a medida para pequeños y medianos comercios, permitiéndoles acceder a servicios y programas, y también de diseño gráfico publicitario.</p>
+    </div>
   </section>
 
   <!-- "Pedí tu presupuesto": ventana que se abre solo con el botón del menú -->
@@ -138,6 +139,30 @@
         <img src="img/software/tablero.jpg" alt="Tablero con gráficos de inventario">
         <img src="img/software/punto-venta.jpg" alt="Terminal de punto de venta">
         <img src="img/software/cajera.jpg" alt="Cajera atendiendo en un punto de venta">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- "Soporte para PC": mismo panel transparente que Software -->
+  <dialog class="ventana panel-software" id="panel-soporte" aria-labelledby="titulo-soporte">
+    <button class="visor__cerrar" aria-label="Cerrar">✕</button>
+    <h2 id="titulo-soporte" class="titulo">Soporte para PC</h2>
+    <div class="panel-software__grilla">
+      <div class="panel-software__fotos">
+        <img src="img/soporte/reparacion.webp" alt="Reparación de una placa madre">
+        <img src="img/soporte/redes.jpg" alt="Técnico conectando cables de red en un rack">
+        <img src="img/soporte/remoto.jpg" alt="Persona trabajando en una computadora con dos monitores">
+      </div>
+      <ul class="panel-software__lista">
+        <li>Diagnóstico y Reparación de PC.</li>
+        <li>Redes cableadas e Inalámbricas.</li>
+        <li>Soporte Técnico remoto.</li>
+        <li>Atención a abonados y clientes particulares.</li>
+      </ul>
+      <div class="panel-software__fotos">
+        <img src="img/soporte/equipos.webp" alt="Computadoras de escritorio y notebook con herramientas">
+        <img src="img/soporte/notebook.jpg" alt="Notebook sobre un escritorio">
+        <img src="img/soporte/archivos.jpg" alt="Íconos de tipos de archivo">
       </div>
     </div>
   </dialog>
@@ -234,7 +259,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDesplegables(); });
 
   // Ventanas propias: "Software" (panel transparente) y "Pedí tu presupuesto" (formulario)
-  const ventanas = { software: document.getElementById('panel-software'), juegos: document.getElementById('panel-juegos'), presupuesto: document.getElementById('presupuesto') };
+  const ventanas = { software: document.getElementById('panel-software'), juegos: document.getElementById('panel-juegos'), soporte: document.getElementById('panel-soporte'), presupuesto: document.getElementById('presupuesto') };
   function abrirVentana(nombre) {
     cerrarDesplegables();
     menu.classList.remove('abierto');
