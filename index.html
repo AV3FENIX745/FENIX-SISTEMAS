@@ -68,17 +68,30 @@
   </section>
 
   <section class="quienes aparecer" id="quienes" aria-labelledby="titulo-quienes">
-    <!-- Tráiler de PRO CHESS, arriba de "Quiénes somos" -->
-    <button class="video-mini" data-ver="video" aria-label="Ver el video de PRO CHESS">
-      <span class="video-mini__foto">
-        <img src="https://i.ytimg.com/vi/cFWeTykgMuQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-        <span class="video-mini__play" aria-hidden="true">▶</span>
-      </span>
-      <span class="video-mini__texto">
-        <b>PRO CHESS</b>
-        <span>Mirá el tráiler del juego</span>
-      </span>
-    </button>
+    <!-- Accesos directos arriba de "Quiénes somos": tráiler de PRO CHESS y el juego Bar Fénix -->
+    <div class="accesos">
+      <button class="video-mini" data-ver="video" aria-label="Ver el video de PRO CHESS">
+        <span class="video-mini__foto">
+          <img src="https://i.ytimg.com/vi/cFWeTykgMuQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="video-mini__play" aria-hidden="true">▶</span>
+        </span>
+        <span class="video-mini__texto">
+          <b>PRO CHESS</b>
+          <span>Mirá el tráiler del juego</span>
+        </span>
+      </button>
+
+      <a class="video-mini" href="juegos/bar-fenix/index.html" target="_blank" rel="noopener" aria-label="Jugar a Bar Fénix (se abre en otra ventana)">
+        <span class="video-mini__foto">
+          <img src="img/juegos/bar-fenix.jpg" alt="" loading="lazy" width="800" height="400">
+          <span class="video-mini__play" aria-hidden="true">▶</span>
+        </span>
+        <span class="video-mini__texto">
+          <b>BAR FÉNIX</b>
+          <span>Jugá ahora en el navegador</span>
+        </span>
+      </a>
+    </div>
 
     <div class="contenedor quienes__caja">
       <h2 id="titulo-quienes" class="titulo">Quiénes somos</h2>
