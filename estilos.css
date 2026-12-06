@@ -373,6 +373,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
   transition: transform .6s var(--suave-curva), filter .5s;
 }
+/* Carteles anchos: se muestran completos, sin recortar */
+.panel-software__fotos img.foto-entera { aspect-ratio: auto; object-fit: contain; }
 .panel-software__fotos img:hover { transform: scale(1.04); filter: saturate(1); }
 .panel-software__lista { margin: 0; padding: 0 0 0 1.4rem; display: grid; gap: 1.4rem; font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 500; }
 .panel-software__lista li::marker { color: var(--amarillo); font-size: 1.2em; }

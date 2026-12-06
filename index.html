@@ -56,7 +56,7 @@
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
       <button class="tarjeta aparecer" data-ver="diseno">
-        <span class="tarjeta__foto"><img src="img/diseno.jpg" alt="" loading="lazy"></span>
+        <span class="tarjeta__foto tarjeta__foto--logo"><img src="img/logo-diseno.png" alt="" loading="lazy"></span>
         <span class="tarjeta__titulo">Diseño gráfico</span>
         <span class="tarjeta__ver">Ver descripción <span aria-hidden="true">→</span></span>
       </button>
@@ -139,6 +139,30 @@
         <img src="img/software/tablero.jpg" alt="Tablero con gráficos de inventario">
         <img src="img/software/punto-venta.jpg" alt="Terminal de punto de venta">
         <img src="img/software/cajera.jpg" alt="Cajera atendiendo en un punto de venta">
+      </div>
+    </div>
+  </dialog>
+
+  <!-- "Diseño gráfico": mismo panel transparente que Software (los carteles se ven enteros) -->
+  <dialog class="ventana panel-software" id="panel-diseno" aria-labelledby="titulo-diseno">
+    <button class="visor__cerrar" aria-label="Cerrar">✕</button>
+    <h2 id="titulo-diseno" class="titulo">Diseño gráfico</h2>
+    <div class="panel-software__grilla">
+      <div class="panel-software__fotos">
+        <img src="img/diseno/logotipos.jpg" alt="Ejemplos de logotipos">
+        <img src="img/diseno/tarjetas.webp" alt="Tarjetas personales impresas">
+        <img class="foto-entera" src="img/diseno/cartel-autoservicio.jpg" alt="Cartel para un autoservicio de frutas y verduras">
+      </div>
+      <ul class="panel-software__lista">
+        <li>Diseño de Logotipos y Marcas.</li>
+        <li>Impresión de Calcos, Lonas, Vinilos.</li>
+        <li>Diseño Multimedia para Videojuegos.</li>
+        <li>Retoque Fotográfico y edición de Audio y Video.</li>
+      </ul>
+      <div class="panel-software__fotos">
+        <img class="foto-entera" src="img/diseno/cartel-golosinas.jpg" alt="Cartel para una golosinería">
+        <img src="img/diseno/edicion-video.jpg" alt="Edición de video en un monitor">
+        <img src="img/diseno/linea-tiempo.jpg" alt="Línea de tiempo de un editor de video">
       </div>
     </div>
   </dialog>
@@ -259,7 +283,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarDesplegables(); });
 
   // Ventanas propias: "Software" (panel transparente) y "Pedí tu presupuesto" (formulario)
-  const ventanas = { software: document.getElementById('panel-software'), juegos: document.getElementById('panel-juegos'), soporte: document.getElementById('panel-soporte'), presupuesto: document.getElementById('presupuesto') };
+  const ventanas = { software: document.getElementById('panel-software'), juegos: document.getElementById('panel-juegos'), soporte: document.getElementById('panel-soporte'), diseno: document.getElementById('panel-diseno'), presupuesto: document.getElementById('presupuesto') };
   function abrirVentana(nombre) {
     cerrarDesplegables();
     menu.classList.remove('abierto');
