@@ -363,6 +363,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .formulario__estado.ok { color: #9fc4a8; }
 .formulario__estado.error { color: #d9a09a; }
 .formulario[hidden], .formulario__gracias[hidden] { display: none; }
+/* Plan B cuando falla el envío por mail: mandar la consulta por WhatsApp o email */
+.formulario__plan-b { display: flex; flex-wrap: wrap; gap: .7rem; }
+.formulario__plan-b[hidden] { display: none; }
+.formulario__plan-b .boton { text-decoration: none; text-align: center; padding: .65rem 1.4rem; }
+.formulario__plan-b .boton--whatsapp { background: #4f7a62; color: #fff; }
+.formulario__plan-b .boton--email { background: #55565e; color: #fff; }
 
 /* Mensaje grande de "enviado con éxito" (ocupa el lugar del formulario) */
 .formulario__gracias {

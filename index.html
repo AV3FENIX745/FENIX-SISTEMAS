@@ -119,6 +119,11 @@
         <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="boton" type="submit">Enviar</button>
         <p class="formulario__estado" role="status" aria-live="polite"></p>
+        <!-- Si el servicio de mail falla, la misma consulta se manda por WhatsApp o por email -->
+        <div class="formulario__plan-b" hidden>
+          <a class="boton boton--whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <a class="boton boton--email">Enviar por email</a>
+        </div>
       </form>
       <div class="formulario__gracias" role="status" aria-live="polite" hidden>
         <span class="formulario__gracias-icono" aria-hidden="true">✓</span>
@@ -348,15 +353,30 @@
   const gracias = document.querySelector('.formulario__gracias');
   const boton = formulario.querySelector('button[type="submit"]');
 
+  const planB = formulario.querySelector('.formulario__plan-b');
+  const WHATSAPP = '5491134224094';
+  const EMAIL = 'gastongulyas@gmail.com';
+
   function mostrarGracias() {
     formulario.hidden = true;
     gracias.hidden = false;
   }
-  function mostrarError() {
-    gracias.hidden = true;
-    formulario.hidden = false;
+  // Si el servicio de mail no anda, la consulta no se pierde: se ofrece mandarla
+  // por WhatsApp o por email con todo lo que la persona ya escribió.
+  function mostrarPlanB(texto) {
+    const f = new FormData(formulario);
+    const consulta = 'Hola! Quiero pedir un presupuesto.\n\n' +
+      'Nombre: ' + f.get('nombre') + '\n' +
+      (f.get('telefono') ? 'Teléfono: ' + f.get('telefono') + '\n' : '') +
+      'Email: ' + f.get('email') + '\n\n' + f.get('mensaje');
+    planB.querySelector('.boton--whatsapp').href =
+      'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(consulta);
+    planB.querySelector('.boton--email').href = 'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent('Pedido de presupuesto desde la página web') +
+      '&body=' + encodeURIComponent(consulta);
     estado.className = 'formulario__estado error';
-    estado.textContent = 'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.';
+    estado.textContent = texto;
+    planB.hidden = false;
   }
   function dejarListo() {
     boton.disabled = false;
@@ -369,26 +389,33 @@
     boton.textContent = 'Enviando…';
     estado.className = 'formulario__estado';
     estado.textContent = '';
-    const datos = new FormData(formulario);
-    let confirmado = false;
+    planB.hidden = true;
 
-    // El servicio de mail a veces tarda mucho en contestar aunque el mensaje ya salió:
-    // si en 3 segundos no hubo error, se muestra el mensaje de enviado con éxito.
-    const espera = setTimeout(() => { confirmado = true; formulario.reset(); dejarListo(); mostrarGracias(); }, 3000);
+    // Se espera la respuesta real del servicio (nunca se muestra "enviado" sin confirmación).
+    // Si en 20 segundos no contesta, se corta y se ofrecen WhatsApp o email.
+    const corte = new AbortController();
+    const espera = setTimeout(() => corte.abort(), 20000);
 
     fetch(formulario.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: datos,
-      keepalive: true
+      body: new FormData(formulario),
+      signal: corte.signal
     })
       .then(async r => {
         const d = await r.json().catch(() => ({}));
-        if (!r.ok || String(d.success) === 'false') throw new Error();
+        if (!r.ok || String(d.success) !== 'true') throw new Error();
         clearTimeout(espera);
-        if (!confirmado) { formulario.reset(); dejarListo(); mostrarGracias(); }
+        formulario.reset();
+        dejarListo();
+        mostrarGracias();
       })
-      .catch(() => { clearTimeout(espera); dejarListo(); mostrarError(); });
+      .catch(() => {
+        clearTimeout(espera);
+        dejarListo();
+        mostrarPlanB('En este momento no pudimos enviar tu consulta por mail. ' +
+          'No la pierdas: mandala con un clic por WhatsApp o por email.');
+      });
   });
 
   // "Enviar otra consulta" vuelve a mostrar el formulario vacío
@@ -400,6 +427,7 @@
   document.getElementById('presupuesto').addEventListener('close', () => {
     if (!gracias.hidden) { gracias.hidden = true; formulario.hidden = false; }
     estado.textContent = '';
+    planB.hidden = true;
   });
 </script>
 </body>
