@@ -647,8 +647,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-align: left;
   transition: transform .5s var(--suave-curva), box-shadow .5s var(--suave-curva), border-color .4s;
 }
-/* Los dos accesos (PRO CHESS y BAR FÉNIX) uno al lado del otro */
-.accesos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 0 auto 1.4rem; width: min(760px, 92%); }
+/* Los accesos (PRO CHESS, BAR FÉNIX y BASE DE DATOS DEMO) uno al lado del otro */
+.accesos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 0 auto 1.4rem; width: min(1120px, 94%); }
 .accesos .video-mini { margin: 0; flex: 1 1 300px; max-width: 360px; color: inherit; text-decoration: none; }
 .video-mini:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); border-color: rgba(217, 191, 140, .4); }
 .video-mini__foto { position: relative; flex: none; width: 140px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 9px; background: #111; }
